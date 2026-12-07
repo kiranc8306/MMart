@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Portal - MatsyaMart Seaside Seafood</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/matsyamart-symbol.svg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="vendor-body">
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Vendor Header -->
+    <header class="site-header vendor-header">
+        <div class="nav-container">
+            <div class="vendor-header-left">
+                <a href="index.html" class="brand-logo">
+                    <img src="assets/images/matsyamart-logo.svg" alt="MatsyaMart Logo" class="brand-logo-img">
+                </a>
+                <span class="portal-tag">⚓ Vendor Selling Console</span>
+            </div>
+
+            <nav class="nav-menu" id="vendor-nav">
+                <div class="vendor-profile-chip">
+                    <div class="vendor-avatar">RP</div>
+                    <div class="vendor-details">
+                        <span class="vendor-name">Ramesh Patil (Fisherman)</span>
+                        <span class="vendor-dock">📍 Sassoon Dock, Berth #4</span>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a href="index.html" class="nav-btn btn-outline">&larr; Buyer Store</a>
+                    <button class="nav-btn btn-outline" onclick="handleLogout()">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Vendor Portal Content -->
+    <main class="vendor-main">
+        <div class="vendor-container">
+            <!-- Top Dashboard Stats -->
+            <div class="vendor-dashboard-header">
+                <div>
+                    <h1 class="vendor-page-title">Pier Catch & Sales Dashboard</h1>
+                    <p class="vendor-page-subtitle">List morning harvest directly to customers. Prices are settled without intermediary deductions.</p>
+                </div>
+                <button class="btn btn-primary" id="open-add-catch-modal-btn">
+                    + Post Today's Catch
+                </button>
+            </div>
+
+            <!-- Metric Cards -->
+            <div class="vendor-metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon bg-blue">💰</div>
+                    <div class="metric-info">
+                        <span class="metric-label">Today's Pier Revenue</span>
+                        <h3 class="metric-value" id="vendor-revenue">₹18,450</h3>
+                        <span class="metric-sub text-green">↑ 14% higher than auction rates</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon bg-teal">⚖️</div>
+                    <div class="metric-info">
+                        <span class="metric-label">Total Catch Dispatched</span>
+                        <h3 class="metric-value" id="vendor-weight">42.5 <small>kg</small></h3>
+                        <span class="metric-sub">Across 18 customer deliveries</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon bg-coral">🐟</div>
+                    <div class="metric-info">
+                        <span class="metric-label">Active Seafood Listings</span>
+                        <h3 class="metric-value" id="vendor-active-count">5</h3>
+                        <span class="metric-sub text-blue">Live in Buyer Storefront</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon bg-amber">⏱️</div>
+                    <div class="metric-info">
+                        <span class="metric-label">Pending Orders to Pack</span>
+                        <h3 class="metric-value" id="vendor-pending-orders">3</h3>
+                        <span class="metric-sub text-amber">Ready for cold-pack pickup</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Layout: Catch Form / Active Listings -->
+            <div class="vendor-sections-grid">
+                <!-- Add Fresh Catch Form Box -->
+                <div class="vendor-card" id="post-catch-box">
+                    <div class="card-header">
+                        <div class="header-icon-title">
+                            <span class="panel-icon">🎣</span>
+                            <div>
+                                <h3>Post Morning Catch</h3>
+                                <p class="card-subtitle">Broadcast fresh seafood landed at dock to online buyers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="add-catch-form" class="catch-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fish-name">Seafood Common Name *</label>
+                                <input type="text" id="fish-name" placeholder="e.g., King Mackerel (Surmai)" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fish-category">Category *</label>
+                                <select id="fish-category" required>
+                                    <option value="fish">Fresh Sea Fish</option>
+                                    <option value="prawns">Prawns & Shrimps</option>
+                                    <option value="crabs">Crabs & Lobsters</option>
+                                    <option value="shellfish">Shellfish & Squid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fish-price">Price per Kg (₹) *</label>
+                                <input type="number" id="fish-price" placeholder="e.g., 650" min="50" step="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fish-stock">Available Quantity (Kg) *</label>
+                                <input type="number" id="fish-stock" placeholder="e.g., 20" min="1" step="0.5" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="catch-time">Landing Time / Tide *</label>
+                                <input type="text" id="catch-time" placeholder="e.g., 5:15 AM Morning Tide" value="05:30 AM Morning Catch" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dock-location">Pier / Dock Location *</label>
+                                <input type="text" id="dock-location" placeholder="e.g., Sassoon Dock, Pier 3" value="Sassoon Dock, Pier 3" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cleaning-cuts">Supported Cuts / Customizations</label>
+                            <input type="text" id="cleaning-cuts" placeholder="e.g., Whole Cleaned, Curry Cut Steaks, Fillets" value="Whole Cleaned, Curry Cut Steaks">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fish-image">Image URL (Optional)</label>
+                            <input type="url" id="fish-image" placeholder="https://... or leave empty for default">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit-btn">
+                            🚀 Broadcast Catch to MatsyaMart
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Incoming Buyer Orders -->
+                <div class="vendor-card">
+                    <div class="card-header">
+                        <div class="header-icon-title">
+                            <span class="panel-icon">📦</span>
+                            <div>
+                                <h3>Recent Customer Orders</h3>
+                                <p class="card-subtitle">Orders requiring chilled packing and ice sealing</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="orders-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Item & Quantity</th>
+                                    <th>Cut Type</th>
+                                    <th>Payout</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendor-orders-tbody">
+                                <tr>
+                                    <td><strong>#MM-8921</strong></td>
+                                    <td>Silver Pomfret (1.5 kg)</td>
+                                    <td>Curry Cut</td>
+                                    <td class="font-bold">₹1,125</td>
+                                    <td><span class="status-pill status-packing">Packing with Ice</span></td>
+                                    <td><button class="table-action-btn" onclick="updateOrderStatus(this, 'Dispatched')">Mark Dispatched</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#MM-8919</strong></td>
+                                    <td>King Mackerel (2.0 kg)</td>
+                                    <td>Round Steaks</td>
+                                    <td class="font-bold">₹1,560</td>
+                                    <td><span class="status-pill status-ready">Ready for Van</span></td>
+                                    <td><button class="table-action-btn" onclick="updateOrderStatus(this, 'Dispatched')">Mark Dispatched</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>#MM-8914</strong></td>
+                                    <td>Tiger Prawns (1.0 kg)</td>
+                                    <td>Deveined & Peeled</td>
+                                    <td class="font-bold">₹780</td>
+                                    <td><span class="status-pill status-completed">Dispatched</span></td>
+                                    <td><span class="text-muted">In Transit</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Catch Inventory Table -->
+            <div class="vendor-card full-width-card">
+                <div class="card-header">
+                    <div class="header-icon-title">
+                        <span class="panel-icon">📋</span>
+                        <div>
+                            <h3>Your Listed Seafood Inventory</h3>
+                            <p class="card-subtitle">Manage stock availability and pricing in real-time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="orders-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Catch Item</th>
+                                <th>Category</th>
+                                <th>Price / Kg</th>
+                                <th>Available Stock</th>
+                                <th>Landing Dock & Time</th>
+                                <th>Listing Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendor-inventory-tbody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 MatsyaMart (MastyaMart) • Seaside Vendor Network • Direct Pier Vending</p>
+                <div class="footer-legal">
+                    <a href="index.html">Customer Storefront</a>
+                    <span>•</span>
+                    <a href="#support">Harbor Vendor Helpline (Toll-Free)</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

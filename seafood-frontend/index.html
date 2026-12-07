@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatsyaMart - Pier-to-Door Fresh Seafood Directly From Seaside Vendors</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/matsyamart-symbol.svg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Header & Navigation Bar -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo" title="MatsyaMart - Home" aria-label="MatsyaMart Home">
+                <img src="assets/images/matsyamart-logo.svg" alt="MatsyaMart Logo" class="brand-logo-img">
+            </a>
+
+            <!-- Mobile Hamburger Button -->
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#fresh-catch" class="nav-link">Today's Catch</a></li>
+                    <li><a href="vendor.html" class="nav-link vendor-nav-pill">⚓ Vendor Portal</a></li>
+                    <!-- Admin Link is hidden from public view; only rendered if an Admin is logged in -->
+                    <li id="nav-admin-link" style="display: none;">
+                        <a href="admin.html" class="nav-link admin-nav-pill">🛡️ Admin Console</a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <!-- User Authentication Area (Login button or User Profile/Logout) -->
+                    <div id="auth-nav-area">
+                        <button class="nav-btn btn-outline" id="nav-login-btn" onclick="openAuthModal()">
+                            <span>👤</span>
+                            <span>Login / Sign Up</span>
+                        </button>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button class="nav-btn btn-cart" id="open-cart-btn" aria-label="Open Shopping Cart">
+                        <span class="cart-icon">🛒</span>
+                        <span>Cart</span>
+                        <span class="cart-badge" id="cart-counter">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-overlay"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge-wrap">
+                        <span class="hero-symbol-icon">🐟</span>
+                        <span class="hero-badge">Direct From Seaside Harbors • 100% Pier-Fresh</span>
+                    </div>
+                    <h1 class="hero-title">MatsyaMart: Wild Catch Directly From Coastal Fishermen.</h1>
+                    <p class="hero-subtitle">
+                        Skip multiple middlemen and cold storage weeks. MatsyaMart connects you directly to local seaside vendors at coastal harbours—ensuring daily harvested, pristine seafood at honest, affordable rates.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#fresh-catch" class="btn btn-primary">Shop Fresh Catch</a>
+                        <a href="vendor.html" class="btn btn-secondary">Sell Your Catch (Vendor)</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">4 hrs</span>
+                            <span class="stat-label">Pier-to-Ice Pack Time</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Chemical-Free Harvest</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">35+</span>
+                            <span class="stat-label">Verified Harbor Vendors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Grid Section -->
+        <section class="categories-section" id="categories">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Explore Fresh Harvests</span>
+                    <h2 class="section-title">Top Seafood Categories</h2>
+                    <p class="section-description">
+                        Filter directly through today's morning harbor auctions and local vendor landings.
+                    </p>
+                </div>
+
+                <div class="category-grid">
+                    <!-- Category 1: Sea Fish -->
+                    <div class="category-card" data-category="fish">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1534043464124-3be32fe00099?auto=format&fit=crop&w=600&q=80" alt="Fresh Sea Fish" class="card-img" loading="lazy">
+                            <span class="card-tag">Daily Catch</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="card-title">Fresh Sea Fish</h3>
+                                <span class="card-count">24+ Varieties</span>
+                            </div>
+                            <p class="card-desc">Silver Pomfret, King Mackerel (Surmai), Red Snapper, Yellowfin Tuna, and Sardines.</p>
+                            <a href="#fresh-catch" class="card-link" onclick="filterCategory('fish')">Browse Fish &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Shellfish -->
+                    <div class="category-card" data-category="shellfish">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&w=600&q=80" alt="Shellfish & Oysters" class="card-img" loading="lazy">
+                            <span class="card-tag">Tide Harvested</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="card-title">Shellfish & Squid</h3>
+                                <span class="card-count">12+ Varieties</span>
+                            </div>
+                            <p class="card-desc">Freshly shucked sea oysters, clams (tisrya), deep-sea scallops, and tender calamari squid rings.</p>
+                            <a href="#fresh-catch" class="card-link" onclick="filterCategory('shellfish')">Browse Shellfish &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Crabs -->
+                    <div class="category-card" data-category="crabs">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1548811579-017cf2a4268b?auto=format&fit=crop&w=600&q=80" alt="Crabs & Lobsters" class="card-img" loading="lazy">
+                            <span class="card-tag">Live / Fresh</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="card-title">Crabs & Lobsters</h3>
+                                <span class="card-count">8+ Varieties</span>
+                            </div>
+                            <p class="card-desc">Live mud crabs, blue swimming sea crabs, and spiny rock lobsters packed with ice.</p>
+                            <a href="#fresh-catch" class="card-link" onclick="filterCategory('crabs')">Browse Crabs &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Prawns -->
+                    <div class="category-card" data-category="prawns">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80" alt="Prawns and Shrimps" class="card-img" loading="lazy">
+                            <span class="card-tag">Vendor Special</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="card-title">Prawns & Shrimps</h3>
+                                <span class="card-count">15+ Varieties</span>
+                            </div>
+                            <p class="card-desc">Jumbo sea tiger prawns, white deep-sea shrimps, deveined and cleaned upon request.</p>
+                            <a href="#fresh-catch" class="card-link" onclick="filterCategory('prawns')">Browse Prawns &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fresh Catch Buyer Storefront Catalog -->
+        <section class="products-section" id="fresh-catch">
+            <div class="section-container">
+                <div class="catalog-header-bar">
+                    <div>
+                        <span class="section-tag">Direct Vendor Catalog</span>
+                        <h2 class="section-title">Today's Morning Catch</h2>
+                    </div>
+
+                    <!-- Filter buttons -->
+                    <div class="catalog-filters">
+                        <button class="filter-btn active" data-filter="all">All Catch</button>
+                        <button class="filter-btn" data-filter="fish">Sea Fish</button>
+                        <button class="filter-btn" data-filter="prawns">Prawns</button>
+                        <button class="filter-btn" data-filter="crabs">Crabs</button>
+                        <button class="filter-btn" data-filter="shellfish">Shellfish & Squid</button>
+                    </div>
+                </div>
+
+                <!-- Search, Dock Filter & Price Sort Bar -->
+                <div class="catalog-controls-bar">
+                    <div class="catalog-search-wrap">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="catalog-search" class="catalog-search-input" placeholder="Search fish, local name (Surmai, Paplet), or vendor...">
+                    </div>
+                    <div class="catalog-selects-wrap">
+                        <select id="catalog-dock-filter" class="catalog-select" aria-label="Filter by Harbor Dock">
+                            <option value="all">📍 All Coastal Docks</option>
+                        </select>
+                        <select id="catalog-sort" class="catalog-select" aria-label="Sort Seafood Catch">
+                            <option value="latest">Sort: Latest Catch</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="name-asc">Name: A to Z</option>
+                        </select>
+                        <span class="catalog-results-count" id="catalog-results-count">Loading catch...</span>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Rendered dynamically by app.js from SQL database -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Buyer & Fisherman Ecosystem Overview -->
+        <section class="portals-preview">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Pier-to-Door Experience</span>
+                    <h2 class="section-title">Built for Seafood Lovers &amp; Coastal Fishermen</h2>
+                    <p class="section-description">Order with 0°C–2°C cold-chain protection, escrow-backed delivery confirmation, and direct harbor pricing.</p>
+                </div>
+
+                <div class="portals-grid">
+                    <div class="portal-card customer-portal">
+                        <span class="portal-icon">🛒</span>
+                        <h3>Chilled Delivery &amp; Escrow Protection</h3>
+                        <p>Select your preferred seafood cuts, track pier-to-door cold-chain temperatures, and release payment only after you inspect your fresh delivery.</p>
+                        <div class="portal-card-actions">
+                            <a href="#fresh-catch" class="portal-action-link">Browse Morning Catch &rarr;</a>
+                            <button type="button" class="portal-action-btn" onclick="openOrdersModal()">📦 Track My Orders</button>
+                        </div>
+                    </div>
+
+                    <div class="portal-card vendor-portal">
+                        <span class="portal-icon">⚓</span>
+                        <h3>Seaside Vendor Portal</h3>
+                        <p>Are you a coastal fisherman or dockside vendor? List your morning harvest in under 60 seconds, manage stock, and receive instant escrow payouts.</p>
+                        <a href="vendor.html" class="portal-action-link">Open Vendor Portal &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-Out Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
+        <div class="cart-drawer-header">
+            <div class="cart-title-row">
+                <span class="cart-title-icon">🛒</span>
+                <h3>Your Seafood Basket</h3>
+            </div>
+            <button class="close-cart-btn" id="close-cart-btn" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div class="cart-items-container" id="cart-items-container">
+            <!-- Dynamic items in cart or empty state -->
+        </div>
+
+        <div class="cart-drawer-footer" id="cart-drawer-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <span class="cart-subtotal" id="cart-subtotal">₹0</span>
+            </div>
+            <div class="cart-summary-line delivery-line">
+                <span>Seaside Chilled Packaging</span>
+                <span class="free-text">FREE</span>
+            </div>
+            <div class="cart-divider"></div>
+            <div class="cart-summary-line total-line">
+                <span>Total Amount</span>
+                <span class="cart-grandtotal" id="cart-grandtotal">₹0</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="checkout-btn">
+                Proceed to Chilled Delivery
+            </button>
+            <p class="chilled-guarantee">❄️ Packed with food-grade gel ice at 0°C - 2°C to lock freshness.</p>
+        </div>
+    </aside>
+
+    <!-- PHASE 3: PAYMENT & ESCROW GATEWAY MODAL -->
+    <div class="payment-modal-overlay" id="payment-modal-overlay"></div>
+    <div class="payment-modal" id="payment-modal" role="dialog" aria-labelledby="payment-modal-title">
+        <button class="close-modal-btn" onclick="closePaymentModal()" aria-label="Close modal">&times;</button>
+
+        <div class="payment-modal-header">
+            <span class="payment-shield-icon">🛡️</span>
+            <h3 id="payment-modal-title">Secure Pier-to-Door Checkout</h3>
+            <p class="payment-modal-subtitle">Protected by MatsyaMart Coastal Escrow</p>
+        </div>
+
+        <div id="payment-form-view">
+            <!-- Order Summary Banner -->
+            <div class="payment-order-summary">
+                <div class="summary-row">
+                    <span>Order Total (<span id="pay-item-count">0</span> kg fresh catch)</span>
+                    <strong id="pay-total-amount">₹0</strong>
+                </div>
+                <div class="summary-row sub-row">
+                    <span>Chilled Insulated Packaging (0°C - 2°C)</span>
+                    <span class="free-text">FREE</span>
+                </div>
+                <div class="escrow-badge-pill">
+                    🔒 Funds held in Escrow until you inspect &amp; verify delivery
+                </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="pay-delivery-address">Doorstep Delivery Address *</label>
+                <input type="text" id="pay-delivery-address" placeholder="Flat No, Building, Area, City" value="Flat 402, Sea Breeze Apts, Mumbai" required>
+            </div>
+
+            <!-- Payment Methods Tabs / Radios -->
+            <div class="form-group">
+                <label>Select Payment Method</label>
+                <div class="payment-methods-grid">
+                    <label class="pay-method-card active" onclick="selectPaymentMethod('UPI')">
+                        <input type="radio" name="pay-method" value="UPI" checked style="display:none;">
+                        <span class="pay-icon">📱</span>
+                        <span class="pay-label">UPI / QR Code</span>
+                        <small>GPay, PhonePe, Paytm</small>
+                    </label>
+
+                    <label class="pay-method-card" onclick="selectPaymentMethod('CARD')">
+                        <input type="radio" name="pay-method" value="CARD" style="display:none;">
+                        <span class="pay-icon">💳</span>
+                        <span class="pay-label">Cards</span>
+                        <small>Visa, RuPay, Master</small>
+                    </label>
+
+                    <label class="pay-method-card" onclick="selectPaymentMethod('NET_BANKING')">
+                        <input type="radio" name="pay-method" value="NET_BANKING" style="display:none;">
+                        <span class="pay-icon">🏦</span>
+                        <span class="pay-label">Net Banking</span>
+                        <small>All Major Banks</small>
+                    </label>
+
+                    <label class="pay-method-card" onclick="selectPaymentMethod('COD')">
+                        <input type="radio" name="pay-method" value="COD" style="display:none;">
+                        <span class="pay-icon">💵</span>
+                        <span class="pay-label">Cash On Delivery</span>
+                        <small>Pay on ice inspection</small>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Dynamic Payment Inputs based on selected method -->
+            <div id="method-details-box" class="method-details-box">
+                <!-- UPI View (Default) -->
+                <div id="upi-method-view" class="pay-subview">
+                    <div class="upi-qr-wrapper">
+                        <div class="qr-mock-box" id="upi-qr-svg">
+                            <!-- Dynamic QR generated by JS -->
+                        </div>
+                        <div class="upi-id-input-wrap">
+                            <span class="upi-scan-text">Scan QR with any UPI app or enter UPI ID:</span>
+                            <div class="form-row">
+                                <input type="text" id="upi-id-input" placeholder="e.g. mobile@upi" value="kiran@oksbi">
+                                <button type="button" class="btn btn-secondary" style="padding: 0.6rem 1rem;" onclick="verifyUpiId()">Verify</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card View -->
+                <div id="card-method-view" class="pay-subview" style="display: none;">
+                    <div class="form-group" style="margin-bottom: 0.75rem;">
+                        <label>Card Number</label>
+                        <input type="text" id="card-number" placeholder="4242 •••• •••• 4242" value="4242 8819 0234 4242" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Valid Thru</label>
+                            <input type="text" id="card-exp" placeholder="MM/YY" value="12/28" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" id="card-cvv" placeholder="•••" value="882" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Net Banking View -->
+                <div id="netbanking-method-view" class="pay-subview" style="display: none;">
+                    <div class="form-group">
+                        <label>Choose Your Bank</label>
+                        <select id="netbanking-bank-select">
+                            <option value="HDFC">HDFC Bank</option>
+                            <option value="SBI">State Bank of India</option>
+                            <option value="ICICI">ICICI Bank</option>
+                            <option value="AXIS">Axis Bank</option>
+                            <option value="KOTAK">Kotak Mahindra Bank</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- COD View -->
+                <div id="cod-method-view" class="pay-subview" style="display: none;">
+                    <p class="cod-note">
+                        🚚 Pay in cash or UPI QR upon receiving the insulated delivery box and verifying freshness.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Escrow Guarantee Statement -->
+            <div class="escrow-guarantee-box">
+                <span class="shield-badge">🛡️ 100% Escrow Guarantee</span>
+                <p>Payment is safely held by MatsyaMart. The coastal fisherman receives payout only after your order is safely delivered and temperature is validated at &lt; 2°C.</p>
+            </div>
+
+            <button type="button" class="btn btn-primary full-width-btn" id="confirm-payment-btn" onclick="submitPaymentAndOrder()">
+                🔒 Lock in Escrow &amp; Pay ₹<span id="btn-pay-amount">0</span>
+            </button>
+        </div>
+
+        <!-- Success Order & Escrow View -->
+        <div id="payment-success-view" style="display: none; text-align: center; padding: 1.5rem 0.5rem;">
+            <div class="success-check-circle">✓</div>
+            <h3 style="color: var(--color-primary-dark); font-size: 1.4rem; margin-bottom: 0.5rem;">Payment Confirmed &amp; Locked in Escrow!</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">The harbor fishermen have received your order ticket and are packing it with fresh ice.</p>
+
+            <div class="receipt-card">
+                <div class="receipt-line">
+                    <span>Order Number:</span>
+                    <strong id="receipt-order-no">#MM-0000</strong>
+                </div>
+                <div class="receipt-line">
+                    <span>Transaction ID:</span>
+                    <strong id="receipt-tx-ref">PAY-MM-0000</strong>
+                </div>
+                <div class="receipt-line">
+                    <span>Amount Held in Escrow:</span>
+                    <strong id="receipt-amount" style="color: var(--color-teal);">₹0</strong>
+                </div>
+                <div class="receipt-line">
+                    <span>Escrow Status:</span>
+                    <span class="status-pill status-ready">🔒 Held in Escrow</span>
+                </div>
+                <div class="receipt-line">
+                    <span>Cold Chain Assurance:</span>
+                    <span class="text-green font-bold">0.8°C Sealed Gel Ice</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="closePaymentModal(); openOrdersModal();">
+                    📦 Track Order &amp; Cold Chain
+                </button>
+                <button class="btn btn-secondary" onclick="closePaymentModal()" style="color: var(--color-primary-dark); border-color: var(--color-border);">
+                    Back to Market
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL (Freshness, Nutrition & Cut Selection) -->
+    <div class="detail-modal-overlay" id="product-detail-overlay"></div>
+    <div class="detail-modal" id="product-detail-modal" role="dialog" aria-labelledby="detail-modal-title">
+        <button class="close-modal-btn" onclick="closeProductDetailModal()" aria-label="Close product details">&times;</button>
+        <div id="product-detail-body">
+            <!-- Populated dynamically by app.js -->
+        </div>
+    </div>
+
+    <!-- BUYER MY ORDERS & COLD-CHAIN TRACKER MODAL -->
+    <div class="orders-modal-overlay" id="orders-modal-overlay"></div>
+    <div class="orders-modal" id="orders-modal" role="dialog" aria-labelledby="orders-modal-title">
+        <button class="close-modal-btn" onclick="closeOrdersModal()" aria-label="Close orders tracker">&times;</button>
+        <div class="orders-modal-header">
+            <div class="orders-header-title-wrap">
+                <span class="orders-header-icon">📦</span>
+                <div>
+                    <h3 id="orders-modal-title">My Orders &amp; Cold-Chain Tracker</h3>
+                    <p class="orders-modal-subtitle">Track live chilling status and confirm fresh delivery to release vendor escrow</p>
+                </div>
+            </div>
+            <button type="button" class="btn-refresh-orders" onclick="loadBuyerOrders()">↻ Refresh</button>
+        </div>
+        <div class="orders-list-body" id="buyer-orders-list">
+            <!-- Populated dynamically by app.js -->
+        </div>
+    </div>
+
+    <!-- PHASE 2: AUTHENTICATION MODAL (Sign In & Register) -->
+    <div class="auth-modal-overlay" id="auth-modal-overlay"></div>
+    <div class="auth-modal" id="auth-modal" role="dialog" aria-labelledby="auth-modal-title">
+        <button class="close-modal-btn" onclick="closeAuthModal()" aria-label="Close modal">&times;</button>
+
+        <div class="auth-modal-header">
+            <img src="assets/images/matsyamart-symbol.svg" alt="MatsyaMart" style="height: 48px; margin: 0 auto 0.5rem auto; display: block;">
+            <h3 id="auth-modal-title">Welcome to MatsyaMart</h3>
+            <p class="auth-modal-subtitle">Direct from coastal harvesters to your doorstep</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
+                <button class="auth-tab-btn" id="tab-register-btn" onclick="switchAuthTab('register')">Create Account</button>
+            </div>
+        </div>
+
+        <!-- 1. Sign In Form -->
+        <form id="login-modal-form" class="auth-modal-form">
+            <div id="login-error-msg" class="auth-error-msg" style="display: none;"></div>
+
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <!-- Quick Demo Credentials for Testing -->
+            <div class="demo-login-box">
+                <span class="demo-login-title">Quick Demo Logins:</span>
+                <div class="demo-login-buttons">
+                    <button type="button" class="btn-demo-tag" onclick="quickFillLogin('buyer')">🛒 Buyer</button>
+                    <button type="button" class="btn-demo-tag" onclick="quickFillLogin('vendor')">⚓ Vendor</button>
+                    <button type="button" class="btn-demo-tag btn-demo-admin" onclick="quickFillLogin('admin')">🛡️ Admin</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width-btn" id="submit-login-btn">
+                Sign In to MatsyaMart
+            </button>
+        </form>
+
+        <!-- 2. Register Form -->
+        <form id="register-modal-form" class="auth-modal-form" style="display: none;">
+            <div id="register-error-msg" class="auth-error-msg" style="display: none;"></div>
+
+            <div class="form-group">
+                <label for="reg-fullname">Full Name *</label>
+                <input type="text" id="reg-fullname" placeholder="e.g. Ramesh Koli" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="reg-email">Email *</label>
+                    <input type="email" id="reg-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Phone Number *</label>
+                    <input type="tel" id="reg-phone" placeholder="+91 98200 12345" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-role">Account Type *</label>
+                <select id="reg-role" onchange="toggleVendorRegFields(this.value)" required>
+                    <option value="buyer">Customer / Seafood Buyer</option>
+                    <option value="vendor">Coastal Fisherman / Seaside Vendor</option>
+                </select>
+            </div>
+
+            <!-- Vendor specific fields (revealed if Vendor selected) -->
+            <div id="vendor-extra-fields" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-dock">Home Pier / Harbor Dock</label>
+                        <input type="text" id="reg-dock" placeholder="e.g. Sassoon Dock, Pier 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-boat">Boat Reg. / Fishery Permit</label>
+                        <input type="text" id="reg-boat" placeholder="e.g. IND-MH-01-F-491">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-password">Password *</label>
+                <input type="password" id="reg-password" placeholder="Create a secure password" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width-btn" id="submit-register-btn">
+                Create My Account
+            </button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="assets/images/matsyamart-logo.svg" alt="MatsyaMart" style="height: 48px; filter: brightness(0) invert(1);">
+                    <p class="footer-bio">
+                        India's pioneer seaside vendor-to-door seafood platform. Empowering traditional fishing communities with direct fair pricing.
+                    </p>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#fresh-catch">Morning Catch</a></li>
+                        <li><a href="javascript:void(0)" onclick="openOrdersModal()">My Orders &amp; Tracker</a></li>
+                        <li><a href="javascript:void(0)" onclick="openCart()">Shopping Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>Portals</h4>
+                    <ul>
+                        <li><a href="index.html">Buyer Storefront</a></li>
+                        <li><a href="vendor.html">⚓ Vendor Selling Portal</a></li>
+                        <li><a href="admin.html" class="staff-portal-link">Staff Administration Gate</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>Harbor Contact</h4>
+                    <ul class="contact-info">
+                        <li>📍 Pier Dock No. 4, Seaside Coastal Wharf</li>
+                        <li>📞 +91 98200 55555 / 1800-MATSYA</li>
+                        <li>✉️ contact@matsyamart.com</li>
+                        <li>⏰ 4:00 AM – 7:00 PM (Daily Fresh Tides)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MatsyaMart (MastyaMart) Technologies. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#privacy">Quality Standards</a>
+                    <span>•</span>
+                    <a href="#terms">Vendor Terms</a>
+                    <span>•</span>
+                    <a href="#contact">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

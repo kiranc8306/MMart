@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="symFishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="60%" stop-color="#004e89" />
+      <stop offset="100%" stop-color="#071e3d" />
+    </linearGradient>
+    <linearGradient id="symAccentGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b35" />
+      <stop offset="100%" stop-color="#ffa600" />
+    </linearGradient>
+    <linearGradient id="symWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Circle Soft Glow -->
+  <circle cx="32" cy="32" r="30" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5" />
+
+  <!-- Base Ripple Wave -->
+  <path d="M 10 46 C 22 40, 32 50, 48 44 C 54 41, 56 39, 60 42" 
+        fill="none" stroke="url(#symWaveGrad)" stroke-width="3" stroke-linecap="round" />
+  <path d="M 14 51 C 24 47, 32 53, 44 50" 
+        fill="none" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Leaping Fish Body -->
+  <path d="M 52 24 C 44 14, 28 12, 16 22 C 9 28, 8 36, 14 40 C 22 45, 34 42, 42 34 C 46 30, 50 27, 52 24 Z" 
+        fill="url(#symFishGrad)" />
+
+  <!-- Dorsal Fin (Golden Accent) -->
+  <path d="M 28 14 C 32 8, 39 10, 41 16 C 35 15, 31 15, 28 14 Z" 
+        fill="url(#symAccentGrad)" />
+
+  <!-- Tail Fin -->
+  <path d="M 13 39 C 8 41, 5 47, 6 51 C 10 47, 13 44, 15 41 C 15 45, 17 49, 20 51 C 18 46, 17 43, 16 39 Z" 
+        fill="url(#symFishGrad)" />
+
+  <!-- Pectoral Fin -->
+  <path d="M 32 29 C 35 33, 39 36, 36 38 C 33 37, 31 33, 32 29 Z" 
+        fill="url(#symAccentGrad)" />
+
+  <!-- Fish Eye -->
+  <circle cx="45" cy="22" r="2.8" fill="#ffffff" />
+  <circle cx="45" cy="22" r="1.6" fill="#ff6b35" />
+  <circle cx="45.6" cy="21.4" r="0.6" fill="#ffffff" />
+</svg>
